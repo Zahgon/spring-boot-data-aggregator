@@ -5,7 +5,6 @@ import io.github.lvyahui8.spring.annotation.DataProvider;
 import io.github.lvyahui8.spring.example.model.Post;
 import io.github.lvyahui8.spring.example.model.User;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 
 /**
@@ -14,20 +13,14 @@ import java.util.List;
  */
 @Component
 public class UserAggregate {
+
     @DataProvider("userWithPosts")
-    public User userWithPosts(
-            @DataConsumer(id = "user") User user,
-            @DataConsumer("posts") List<Post> posts) {
-        user.setPosts(posts);
-        return user;
+    public User userWithPosts(@DataConsumer(id = "user") User user, @DataConsumer("posts") List<Post> posts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @DataProvider("userFullData")
-    public User userFullData(@DataConsumer("user") User user,
-                             @DataConsumer("posts") List<Post> posts,
-                             @DataConsumer("followers") List<User> followers) {
-        user.setFollowers(followers);
-        user.setPosts(posts);
-        return user;
+    public User userFullData(@DataConsumer("user") User user, @DataConsumer("posts") List<Post> posts, @DataConsumer("followers") List<User> followers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

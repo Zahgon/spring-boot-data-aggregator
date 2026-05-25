@@ -7,10 +7,12 @@ import java.util.concurrent.Callable;
  * @since 2019/12/25 22:40
  */
 public abstract class AbstractAsyncQueryTask<T> implements Callable<T> {
+
     /**
      * 任务来源线程
      */
-    private Thread      taskFromThread;
+    private Thread taskFromThread;
+
     /**
      * 异步任务包装器
      */
@@ -23,16 +25,7 @@ public abstract class AbstractAsyncQueryTask<T> implements Callable<T> {
 
     @Override
     public T call() throws Exception {
-        try {
-            if(asyncQueryTaskWrapper != null) {
-                asyncQueryTaskWrapper.beforeExecute(taskFromThread);
-            }
-            return execute();
-        } finally {
-            if (asyncQueryTaskWrapper != null) {
-                asyncQueryTaskWrapper.afterExecute(taskFromThread);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

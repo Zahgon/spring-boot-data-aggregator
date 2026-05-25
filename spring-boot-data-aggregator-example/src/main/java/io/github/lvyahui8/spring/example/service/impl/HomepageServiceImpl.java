@@ -8,7 +8,6 @@ import io.github.lvyahui8.spring.example.model.User;
 import io.github.lvyahui8.spring.example.service.HomepageService;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
-
 import java.util.List;
 
 /**
@@ -21,30 +20,18 @@ public class HomepageServiceImpl implements HomepageService {
     @DataProvider("topMenu")
     @Override
     public List<Category> topMenu() {
-        /* will be null */
-        Long tenantId = RequestContext.getTenantId();
-        Assert.notNull(tenantId,"tenantId must be not null");
-        // ... The content hereafter will be omitted.
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @DataProvider("postList")
     @Override
     public List<Post> postList() {
-        /* will be null */
-        Long tenantId = RequestContext.getTenantId();
-        Assert.notNull(tenantId,"tenantId must be not null");
-        // ... The content hereafter will be omitted.
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @DataProvider("allFollowers")
     @Override
     public List<User> allFollowers() {
-        /* will be null */
-        Long tenantId = RequestContext.getTenantId();
-        Assert.notNull(tenantId,"tenantId must be not null");
-        // ... The content hereafter will be omitted.
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

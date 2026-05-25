@@ -6,12 +6,10 @@ import io.github.lvyahui8.spring.aggregate.model.DataProvideDefinition;
 import io.github.lvyahui8.spring.aggregate.service.DataBeanAggregateService;
 import io.github.lvyahui8.spring.aggregate.service.ProviderService;
 import org.springframework.util.Assert;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.Map;
-
 
 /**
  * @author lvyahui (lvyahui8@gmail.com,lvyahui8@126.com)
@@ -23,47 +21,23 @@ public class DataBeanAggregateQueryFacadeImpl implements DataBeanAggregateQueryF
 
     private final ProviderService providerService;
 
-    public DataBeanAggregateQueryFacadeImpl(DataBeanAggregateService dataBeanAggregateService,ProviderService providerService) {
+    public DataBeanAggregateQueryFacadeImpl(DataBeanAggregateService dataBeanAggregateService, ProviderService providerService) {
         this.dataBeanAggregateService = dataBeanAggregateService;
         this.providerService = providerService;
     }
 
     @Override
-    public <T> T get(String id, Map<String,Object> invokeParams, Class<T> clazz) throws InterruptedException, IllegalAccessException, InvocationTargetException {
-        Assert.notNull(id,"id must be not null!");
-        Assert.notNull(clazz,"clazz must be not null !");
-        if(invokeParams == null) {
-            invokeParams = Collections.emptyMap();
-        }
-        return dataBeanAggregateService.get(id,invokeParams,clazz);
+    public <T> T get(String id, Map<String, Object> invokeParams, Class<T> clazz) throws InterruptedException, IllegalAccessException, InvocationTargetException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T get(Map<String, Object> invokeParams, MultipleArgumentsFunction<T> multipleArgumentsFunction) throws InterruptedException, IllegalAccessException, InvocationTargetException {
-        return get(invokeParams,multipleArgumentsFunction,null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <T> T get(Map<String, Object> invokeParams, MultipleArgumentsFunction<T> multipleArgumentsFunction, Long timeout)  throws InterruptedException, IllegalAccessException, InvocationTargetException{
-        if(invokeParams == null) {
-            invokeParams = Collections.emptyMap();
-        }
-
-        DataProvideDefinition provider = providerService.getProvider(multipleArgumentsFunction);
-        Method applyMethod = provider.getMethod();
-        boolean accessible = applyMethod.isAccessible();
-        if(! accessible) {
-            applyMethod.setAccessible(true);
-        }
-        try {
-            @SuppressWarnings("unchecked")
-            T ret = (T) dataBeanAggregateService.get(provider, invokeParams, applyMethod.getReturnType());
-
-            return ret;
-        } finally {
-            if(! accessible) {
-                applyMethod.setAccessible(accessible);
-            }
-        }
+    public <T> T get(Map<String, Object> invokeParams, MultipleArgumentsFunction<T> multipleArgumentsFunction, Long timeout) throws InterruptedException, IllegalAccessException, InvocationTargetException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -7,10 +7,8 @@ import io.github.lvyahui8.spring.aggregate.facade.DataBeanAggregateQueryFacade;
  * @since 2020/2/13
  */
 public class FacadeInitializer {
+
     public static void initFacade(DataBeanAggregateQueryFacade facade) {
-        if (DataFacade.getFacade() != null) {
-            throw new UnsupportedOperationException("DataFacade can be initialized only once.");
-        }
-        DataFacade.setFacade(facade);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

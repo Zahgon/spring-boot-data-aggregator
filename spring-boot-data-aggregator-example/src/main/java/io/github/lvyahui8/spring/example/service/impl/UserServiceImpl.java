@@ -17,23 +17,12 @@ public class UserServiceImpl implements UserService {
     @DataProvider("user")
     @Override
     public User get(@InvokeParameter("userId") Long id) {
-        /* */
-        try {
-            Thread.sleep(1000L);
-        } catch (InterruptedException e) {
-            //
-        }
-        /* mock a user*/
-        User user = new User();
-        user.setId(id);
-        user.setEmail("lvyahui8@gmail.com");
-        user.setUsername("lvyahui8");
-        return user;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @DataProvider("loggedUsername")
     @Override
     public String getLoggedUsername() {
-        return ExampleAppContext.getUsername();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,20 +19,6 @@ public class AggregateQueryLoggingAspect {
 
     @Around("execution(* io.github.lvyahui8.spring.aggregate.service.impl.DataBeanAggregateServiceImpl.get(..))")
     public Object doLogging(ProceedingJoinPoint joinPoint) throws Throwable {
-        long startTime = System.currentTimeMillis();
-        Object retVal ;
-        try {
-            retVal = joinPoint.proceed();
-        } finally {
-            Object[] args = joinPoint.getArgs();
-            if(log.isInfoEnabled() && exampleProperties.isLogging()) {
-                log.info("query id: {}, " +
-                                "costTime: {}ms, " ,
-                        args[0],
-                        System.currentTimeMillis() - startTime
-                );
-            }
-        }
-        return retVal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

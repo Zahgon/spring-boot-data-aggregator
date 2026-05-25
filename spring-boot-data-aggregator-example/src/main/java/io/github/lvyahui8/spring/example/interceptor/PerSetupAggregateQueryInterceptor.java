@@ -14,9 +14,9 @@ import org.springframework.stereotype.Component;
 @Order(1)
 @Slf4j
 public class PerSetupAggregateQueryInterceptor extends AggregateQueryInterceptorAdapter {
+
     @Override
     public boolean querySubmitted(AggregationContext aggregationContext) {
-        log.info("current thread {}", Thread.currentThread().getName());
-        return super.querySubmitted(aggregationContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

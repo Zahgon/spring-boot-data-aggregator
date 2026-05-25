@@ -4,7 +4,6 @@ import io.github.lvyahui8.spring.aggregate.context.AggregationContext;
 import io.github.lvyahui8.spring.aggregate.interceptor.AggregateQueryInterceptor;
 import io.github.lvyahui8.spring.aggregate.interceptor.AggregateQueryInterceptorChain;
 import io.github.lvyahui8.spring.aggregate.model.DataProvideDefinition;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,9 +16,9 @@ public class AggregateQueryInterceptorChainImpl implements AggregateQueryInterce
     private List<AggregateQueryInterceptor> interceptors;
 
     private List<AggregateQueryInterceptor> initInterceptors() {
-        if(this.interceptors == null) {
+        if (this.interceptors == null) {
             synchronized (this) {
-                if(this.interceptors == null) {
+                if (this.interceptors == null) {
                     this.interceptors = new ArrayList<>(1);
                 }
             }
@@ -29,45 +28,31 @@ public class AggregateQueryInterceptorChainImpl implements AggregateQueryInterce
 
     @Override
     public void addInterceptor(AggregateQueryInterceptor queryInterceptor) {
-        this.initInterceptors().add(queryInterceptor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean applyQuerySubmitted(AggregationContext aggregationContext) {
-        for (AggregateQueryInterceptor interceptor : this.initInterceptors()) {
-            if(!interceptor.querySubmitted(aggregationContext)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void applyQueryBefore(AggregationContext aggregationContext, DataProvideDefinition provideDefinition) {
-        for (AggregateQueryInterceptor interceptor : this.initInterceptors()) {
-            interceptor.queryBefore(aggregationContext,provideDefinition);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object applyQueryAfter(AggregationContext aggregationContext, DataProvideDefinition provideDefinition, Object result) {
-        for (AggregateQueryInterceptor interceptor : this.initInterceptors()) {
-            result = interceptor.queryAfter(aggregationContext,provideDefinition,result);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void applyExceptionHandle(AggregationContext aggregationContext, DataProvideDefinition provideDefinition, Exception e) {
-        for (AggregateQueryInterceptor interceptor : this.initInterceptors()) {
-            interceptor.exceptionHandle(aggregationContext,provideDefinition,e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void applyQueryFinished(AggregationContext aggregationContext) {
-        for (AggregateQueryInterceptor interceptor : this.initInterceptors()) {
-            interceptor.queryFinished(aggregationContext);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

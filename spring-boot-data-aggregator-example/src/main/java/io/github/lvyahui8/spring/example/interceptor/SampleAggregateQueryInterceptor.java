@@ -15,31 +15,29 @@ import org.springframework.stereotype.Component;
 @Order(2)
 @Slf4j
 public class SampleAggregateQueryInterceptor implements AggregateQueryInterceptor {
+
     @Override
     public boolean querySubmitted(AggregationContext aggregationContext) {
-        log.info("begin query. root:{}",aggregationContext.getRootProvideDefinition().getMethod().getName());
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void queryBefore(AggregationContext aggregationContext, DataProvideDefinition provideDefinition) {
-        log.info("query before. provider:{}",provideDefinition.getMethod().getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object queryAfter(AggregationContext aggregationContext, DataProvideDefinition provideDefinition, Object result) {
-        log.info("query after. provider:{},result:{}",provideDefinition.getMethod().getName(),result != null ?
-                result.toString() : "null");
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exceptionHandle(AggregationContext aggregationContext, DataProvideDefinition provideDefinition, Exception e) {
-        log.error(e.getMessage());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void queryFinished(AggregationContext aggregationContext) {
-        log.info("query finish. root: {}",aggregationContext.getRootProvideDefinition().getMethod().getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

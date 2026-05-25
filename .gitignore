@@ -11,3 +11,7 @@ target
 .gradle
 spring-boot-data-aggregator-assistant/build
 spring-boot-data-aggregator-assistant/lib
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

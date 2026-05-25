@@ -8,7 +8,6 @@ import io.github.lvyahui8.spring.enums.ExceptionProcessingMethod;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.util.Assert;
 import org.springframework.util.StringUtils;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.ArrayList;
@@ -28,50 +27,33 @@ public class DefinitionUtils {
      * @param method provider method
      * @return result
      */
-    public static DataProvideDefinition getProvideDefinition(Method method){
-        List<DataConsumeDefinition> consumeDefinitions = new ArrayList<>();
-        Parameter[] parameters = method.getParameters();
-
-        DataProvideDefinition provider = new DataProvideDefinition();
-        List<MethodArg> methodArgs = new ArrayList<>(method.getParameterCount());
-        provider.setDepends(new ArrayList<>(method.getParameterCount()));
-        provider.setParams(new ArrayList<>(method.getParameterCount()));
-        provider.setMethod(method);
-
-        for (Parameter parameter : parameters) {
-            dealMethodParameter(provider, methodArgs, parameter);
-        }
-        provider.setMethodArgs(methodArgs);
-        return provider;
+    public static DataProvideDefinition getProvideDefinition(Method method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void dealMethodParameter(DataProvideDefinition provideDefinition,
-                                            List<MethodArg> methodArgs, Parameter parameter) {
+    private static void dealMethodParameter(DataProvideDefinition provideDefinition, List<MethodArg> methodArgs, Parameter parameter) {
         DataConsumer dataConsumer = AnnotationUtils.findAnnotation(parameter, DataConsumer.class);
-        InvokeParameter invokeParameter = AnnotationUtils.findAnnotation(parameter,InvokeParameter.class);
-        Assert.isTrue(dataConsumer != null || invokeParameter != null,
-                "Parameters must be added @InvokeParameter or @DataConsumer annotation");
+        InvokeParameter invokeParameter = AnnotationUtils.findAnnotation(parameter, InvokeParameter.class);
+        Assert.isTrue(dataConsumer != null || invokeParameter != null, "Parameters must be added @InvokeParameter or @DataConsumer annotation");
         MethodArg methodArg = new MethodArg();
-        if(dataConsumer != null) {
+        if (dataConsumer != null) {
             String dataId = dataConsumer.id();
-            Assert.isTrue(! StringUtils.isEmpty(dataId),"data id must be not null!");
+            Assert.isTrue(!StringUtils.isEmpty(dataId), "data id must be not null!");
             methodArg.setAnnotationKey(dataId);
             methodArg.setDependType(DependType.OTHER_MODEL);
             DataConsumeDefinition dataConsumeDefinition = new DataConsumeDefinition();
             dataConsumeDefinition.setClazz(parameter.getType());
             dataConsumeDefinition.setId(dataId);
-            if(dataConsumer.dynamicParameters().length > 0) {
+            if (dataConsumer.dynamicParameters().length > 0) {
                 Map<String, String> parameterKeyMap = new HashMap<>(dataConsumer.dynamicParameters().length);
                 for (DynamicParameter dynamicParameter : dataConsumer.dynamicParameters()) {
-                    parameterKeyMap.put(dynamicParameter.targetKey(),dynamicParameter.replacementKey());
+                    parameterKeyMap.put(dynamicParameter.targetKey(), dynamicParameter.replacementKey());
                 }
                 dataConsumeDefinition.setDynamicParameterKeyMap(parameterKeyMap);
             }
             dataConsumeDefinition.setOriginalParameterName(parameter.getName());
-            if(! dataConsumer.exceptionProcessingMethod().equals(ExceptionProcessingMethod.BY_DEFAULT)) {
-                dataConsumeDefinition.setIgnoreException(
-                        dataConsumer.exceptionProcessingMethod().equals(ExceptionProcessingMethod.IGNORE)
-                );
+            if (!dataConsumer.exceptionProcessingMethod().equals(ExceptionProcessingMethod.BY_DEFAULT)) {
+                dataConsumeDefinition.setIgnoreException(dataConsumer.exceptionProcessingMethod().equals(ExceptionProcessingMethod.IGNORE));
             }
             provideDefinition.getDepends().add(dataConsumeDefinition);
         } else {
